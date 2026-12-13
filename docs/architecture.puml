@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 18
+skinparam ArrowColor #466491
+skinparam ComponentBorderColor #466491
+skinparam ComponentBackgroundColor #E1ECF8
+skinparam ComponentFontColor #23303D
+
+component "main.py\nТочка входа" as Main
+component "ui.py\nКонсольный интерфейс" as UI
+component "logic.py\nБизнес-логика и модель Task" as Logic
+component "storage.py\nЧтение и запись файла" as Storage
+
+Main --> UI : запускает меню
+UI --> Logic : передаёт команды
+Logic --> Storage : загружает / сохраняет дела
+
+note bottom of Storage
+  Слой хранения не зависит
+  от интерфейса и логики
+end note
+@enduml
